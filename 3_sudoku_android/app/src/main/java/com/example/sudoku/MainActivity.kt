@@ -50,7 +50,7 @@ class MainActivity : ComponentActivity() {
                             onCellSelected = { index ->
                                 state = state.copy(board = state.board.selectCell(index))
                             })
-                        GameStatus(state.boardPhase, state.notesOn)
+                        GameStatus(state.boardPhase)
                         ControlBoard(
                             gamePhase = state.boardPhase,
                             showNotes = state.notesOn,

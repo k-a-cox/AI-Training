@@ -13,7 +13,7 @@ import com.example.sudoku.R
 import com.example.sudoku.domain.GamePhase
 
 @Composable
-fun GameStatus(gamePhase: GamePhase, notesOn: Boolean) {
+fun GameStatus(gamePhase: GamePhase) {
     val phase = stringResource(
         when (gamePhase) {
             GamePhase.EnteringGivens -> R.string.game_phase_entering_givens
@@ -26,9 +26,5 @@ fun GameStatus(gamePhase: GamePhase, notesOn: Boolean) {
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Text(stringResource(R.string.game_phase_label, phase), style = MaterialTheme.typography.labelMedium)
-        if (gamePhase == GamePhase.Playing) {
-            val input = stringResource(if (notesOn) R.string.game_input_notes else R.string.game_input_values)
-            Text(stringResource(R.string.game_input_label, input), style = MaterialTheme.typography.labelMedium)
-        }
     }
 }

@@ -1,7 +1,6 @@
 package com.example.sudoku.ui.controls
 
 import androidx.compose.foundation.layout.Box
-import androidx.compose.material3.Button
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Text
@@ -25,7 +24,7 @@ fun SampleBoardPicker(
     var label by remember { mutableStateOf(R.string.controlAction_pick_board) }
 
     Box(modifier = modifier) {
-        Button(onClick = { expanded = true }) { Text(stringResource(label)) }
+        SecondaryButton(stringResource(label)) { expanded = true }
         DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
             boards.forEach { (name, board) ->
                 DropdownMenuItem(

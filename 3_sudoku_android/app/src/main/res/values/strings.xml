@@ -3,7 +3,7 @@
 
     <string name="controlAction_erase">Clear cell</string>
     <string name="controlAction_lock_givens">Lock in Givens</string>
-    <string name="controlAction_toggle_notes">Toggle Notes</string>
+    <string name="controlAction_toggle_notes">Edit notes</string>
     <string name="controlAction_submit_board">Validate solution</string>
     <string name="controlAction_restart">Reset game</string>
     <string name="controlAction_pick_board">Load sample board</string>
@@ -12,9 +12,6 @@
     <string name="game_phase_entering_givens">Entering givens</string>
     <string name="game_phase_playing">Playing</string>
     <string name="game_phase_solved">Solved</string>
-    <string name="game_input_label">Input: %1$s</string>
-    <string name="game_input_values">Values</string>
-    <string name="game_input_notes">Notes</string>
 
     <string name="sample_unique_easy">Unique easy</string>
     <string name="sample_unique_medium">Unique medium</string>

@@ -2,6 +2,7 @@ package com.example.sudoku.ui.controls
 
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -35,7 +36,8 @@ fun NumberPad(
                         colors = ButtonDefaults.buttonColors(
                             containerColor = getBackgroundColor(showNotes),
                             contentColor = getTextColor(showNotes)
-                        )
+                        ),
+                        contentPadding = PaddingValues(0.dp)
                     ) {
                         Text(digit.toString())
                     }
