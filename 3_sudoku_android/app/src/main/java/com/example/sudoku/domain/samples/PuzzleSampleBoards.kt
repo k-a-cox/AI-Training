@@ -113,8 +113,8 @@ object PuzzleSampleBoards {
         R.string.sample_unique_easy to uniqueEasyBoard,
         R.string.sample_unique_medium to uniqueMediumBoard,
         R.string.sample_unique_sparse to uniqueSparseBoard,
+        R.string.sample_solved_board to solvedBoard,
         R.string.sample_multiple_solutions to multipleSolutionsBoard,
         R.string.sample_no_solution to noSolutionBoard,
-        R.string.sample_solved_board to solvedBoard,
     )
 }

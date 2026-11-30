@@ -3,6 +3,7 @@
 Note: More conversational with AI tools about the UX polish in the app.
 
 - [x] (bug found) Reset Notes input mode when loading a default board.
+- [x] (bug found) Decouple instrumented tests from app flow.
 - [x] Use a restrained accent for Notes mode instead of magenta with black boxes.
 - [x] Improve popup strings.
 - [x] Emphasize the main game-progressing button (e.g. "Lock in Givens").
@@ -10,10 +11,10 @@ Note: More conversational with AI tools about the UX polish in the app.
 - [x] (Idea) Change the feel of the control buttons.
 - [x] (Idea) Add a "Game phase: X" label between the grid and the buttons, with an "Input: Notes" line.
 - [x] (Idea) Make the Notes button visibly selected when Notes mode is on.
-- [ ] (idea) Reposition blank-board reset and sample-board loading into a "New puzzle" menu near the top.
+- [x] (idea) Reposition blank-board reset and sample-board loading into a "New puzzle" menu near the top.
 - [x] (Idea) Add emojis to the control buttons.
 - [ ] (Idea) Lighten the gray given cells so the board feels less heavy.
-- [ ] (Idea) Revisit strings of sample boards.
+- [x] (Idea) Revisit strings of sample boards.
 - [ ] (Stretch) Offer Reset game in the impossible-state popup and warn before replacing a puzzle in progress with a blank or sample board, allowing cancellation.
 - [ ] (stretch) Revisit app theme.
 - [ ] (Stretch) Use different UI emphasis for selected, given, and conflict cells when they overlap.

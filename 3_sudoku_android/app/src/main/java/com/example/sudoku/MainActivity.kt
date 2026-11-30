@@ -6,7 +6,9 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -22,6 +24,7 @@ import com.example.sudoku.domain.validators.GivensValidator
 import com.example.sudoku.domain.validators.SubmitBoardValidator
 import com.example.sudoku.ui.board.SudokuGrid
 import com.example.sudoku.ui.controls.ControlBoard
+import com.example.sudoku.ui.controls.PuzzleControls
 import com.example.sudoku.ui.feedback.GameStatus
 import com.example.sudoku.ui.feedback.LockGivens
 import com.example.sudoku.ui.feedback.SolutionValidation
@@ -44,13 +47,16 @@ class MainActivity : ComponentActivity() {
                         .padding(32.dp)
                 ) {
                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                        PuzzleControls(
+                            onAction = { action -> state = state.reduce(action) })
+                        GameStatus(state.boardPhase, state.loadedPuzzleNameRes)
                         SudokuGrid(
                             state.board,
                             cellsToHighlight = state.cellsToHighlight,
                             onCellSelected = { index ->
                                 state = state.copy(board = state.board.selectCell(index))
                             })
-                        GameStatus(state.boardPhase)
+                        Spacer(modifier = Modifier.height(8.dp))
                         ControlBoard(
                             gamePhase = state.boardPhase,
                             showNotes = state.notesOn,

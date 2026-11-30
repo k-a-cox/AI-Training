@@ -17,14 +17,13 @@ import com.example.sudoku.domain.state.SudokuBoardState
 @Composable
 fun SampleBoardPicker(
     boards: List<Pair<Int, SudokuBoardState>>,
-    onBoardSelected: (SudokuBoardState) -> Unit,
+    onBoardSelected: (Int, SudokuBoardState) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     var expanded by remember { mutableStateOf(false) }
-    var label by remember { mutableStateOf(R.string.controlAction_pick_board) }
 
     Box(modifier = modifier) {
-        SecondaryButton(stringResource(R.string.controlAction_board_label, stringResource(label))) {
+        SecondaryButton(stringResource(R.string.button_load_sample_board)) {
             expanded = true
         }
         DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
@@ -32,8 +31,7 @@ fun SampleBoardPicker(
                 DropdownMenuItem(
                     text = { Text(stringResource(name)) },
                     onClick = {
-                        label = name
-                        onBoardSelected(board)
+                        onBoardSelected(name, board)
                         expanded = false
                     }
                 )

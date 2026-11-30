@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.sudoku.domain.samples.PuzzleSampleBoards
@@ -68,7 +69,9 @@ private fun SudokuBox(
                         isSelected = board.selectedCell == cellIndex,
                         hasConflict = cellIndex in cellsToHighlight,
                         onClick = { onCellSelected(cellIndex) },
-                        modifier = Modifier.weight(1f),
+                        modifier = Modifier
+                            .weight(1f)
+                            .testTag("cell_$cellIndex"),
                     )
                 }
             }

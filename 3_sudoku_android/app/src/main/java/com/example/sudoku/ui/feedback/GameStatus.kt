@@ -14,7 +14,7 @@ import com.example.sudoku.R
 import com.example.sudoku.domain.GamePhase
 
 @Composable
-fun GameStatus(gamePhase: GamePhase) {
+fun GameStatus(gamePhase: GamePhase, loadedPuzzleNameRes: Int? = null) {
     val phase = stringResource(
         when (gamePhase) {
             GamePhase.EnteringGivens -> R.string.game_phase_entering_givens
@@ -27,6 +27,8 @@ fun GameStatus(gamePhase: GamePhase) {
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Text(stringResource(R.string.game_phase_label, phase), style = MaterialTheme.typography.labelLarge)
+        val puzzleName = stringResource(loadedPuzzleNameRes ?: R.string.starter_puzzle_manual)
+        Text(stringResource(R.string.starter_puzzle_label, puzzleName), style = MaterialTheme.typography.labelLarge)
     }
 }
 

@@ -1,26 +1,28 @@
 <resources>
     <string name="app_name">Sudoku</string>
 
-    <string name="controlAction_erase">⌫ Clear cell</string>
-    <string name="controlAction_lock_givens">🔒 Lock in Givens</string>
-    <string name="controlAction_toggle_notes_off">📝 Edit notes</string>
-    <string name="controlAction_toggle_notes_on">📝 Editing notes</string>
-    <string name="controlAction_submit_board">🔍 Validate solution</string>
-    <string name="controlAction_restart">🗑️ Reset game</string>
-    <string name="controlAction_pick_board">Load sample board</string>
-    <string name="controlAction_board_label">🧩 %1$s</string>
+    <string name="button_clear_cell">⌫ Clear cell</string>
+    <string name="button_lock_givens">🔒 Lock in Givens</string>
+    <string name="button_notes_inactive">📝 Edit notes</string>
+    <string name="button_notes_active">📝 Editing notes</string>
+    <string name="button_validate_solution">🔍 Validate solution</string>
+    <string name="button_reset_game">🗑️ Reset game</string>
+    <string name="button_new_game">New game</string>
+    <string name="button_load_sample_board">🧩 Load sample board</string>
 
     <string name="game_phase_label">Game phase: %1$s</string>
     <string name="game_phase_entering_givens">Entering givens</string>
     <string name="game_phase_playing">Playing</string>
     <string name="game_phase_solved">Solved</string>
+    <string name="starter_puzzle_label">Starter puzzle: %1$s</string>
+    <string name="starter_puzzle_manual">Manual entry</string>
 
-    <string name="sample_unique_easy">Unique easy</string>
-    <string name="sample_unique_medium">Unique medium</string>
-    <string name="sample_unique_sparse">Unique sparse</string>
-    <string name="sample_multiple_solutions">Multiple solutions</string>
-    <string name="sample_no_solution">No solution</string>
-    <string name="sample_solved_board">Solved board</string>
+    <string name="sample_unique_easy">Easy puzzle</string>
+    <string name="sample_unique_medium">Medium puzzle</string>
+    <string name="sample_unique_sparse">Sparse puzzle</string>
+    <string name="sample_multiple_solutions">Multiple solutions (debug)</string>
+    <string name="sample_no_solution">No solution (debug)</string>
+    <string name="sample_solved_board">Solved puzzle (debug)</string>
 
     <string name="lockGivens_valid_title">Start this puzzle?</string>
     <string name="lockGivens_valid_message">These numbers will be locked as the puzzle\'s givens. You can then fill in the remaining cells.</string>

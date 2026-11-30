@@ -11,6 +11,7 @@ data class GameState(
     val cellsToHighlight: Set<Int> = mutableSetOf(),
     val showLockGivensDialog: Boolean = false,
     val showSubmitBoardDialog: Boolean = false,
+    val loadedPuzzleNameRes: Int? = null,
 ) {
 
     fun lockInGivens(): GameState = copy(
@@ -33,5 +34,6 @@ data class GameState(
         cellsToHighlight = emptySet(),
         showLockGivensDialog = false,
         showSubmitBoardDialog = false,
+        loadedPuzzleNameRes = null,
     )
 }

@@ -36,24 +36,13 @@ fun ControlBoard(
             GamePhase.EnteringGivens -> {
                 DigitPad(onAction)
                 ButtonRow {
-                    SecondaryButton(stringResource(R.string.controlAction_erase)) {
+                    SecondaryButton(stringResource(R.string.button_clear_cell)) {
                         onAction(ControlAction.Erase)
                     }
-                }
-                ButtonRow {
                     PrimaryButton(
-                        stringResource(R.string.controlAction_lock_givens),
+                        stringResource(R.string.button_lock_givens),
                         ControlAction.LockGivens,
                         onAction
-                    )
-                }
-                ButtonRow {
-                    SecondaryButton(stringResource(R.string.controlAction_restart)) {
-                        onAction(ControlAction.Restart)
-                    }
-                    SampleBoardPicker(
-                        boards = PuzzleSampleBoards.all,
-                        onBoardSelected = { board -> onAction(ControlAction.PickBoard(board)) },
                     )
                 }
             }
@@ -61,7 +50,7 @@ fun ControlBoard(
             GamePhase.Playing -> {
                 DigitPad(onAction)
                 ButtonRow {
-                    SecondaryButton(stringResource(R.string.controlAction_erase)) {
+                    SecondaryButton(stringResource(R.string.button_clear_cell)) {
                         onAction(ControlAction.Erase)
                     }
                     Surface(
@@ -82,8 +71,8 @@ fun ControlBoard(
                         ) {
                             Text(
                                 stringResource(
-                                    if (showNotes) R.string.controlAction_toggle_notes_on
-                                    else R.string.controlAction_toggle_notes_off
+                                    if (showNotes) R.string.button_notes_active
+                                    else R.string.button_notes_inactive
                                 ),
                                 style = MaterialTheme.typography.labelLarge,
                             )
@@ -92,18 +81,9 @@ fun ControlBoard(
                 }
                 ButtonRow {
                     PrimaryButton(
-                        stringResource(R.string.controlAction_submit_board),
+                        stringResource(R.string.button_validate_solution),
                         ControlAction.SubmitBoard,
                         onAction
-                    )
-                }
-                ButtonRow {
-                    SecondaryButton(stringResource(R.string.controlAction_restart)) {
-                        onAction(ControlAction.Restart)
-                    }
-                    SampleBoardPicker(
-                        boards = PuzzleSampleBoards.all,
-                        onBoardSelected = { board -> onAction(ControlAction.PickBoard(board)) },
                     )
                 }
             }
@@ -111,17 +91,30 @@ fun ControlBoard(
             GamePhase.Solved -> {
                 ButtonRow {
                     PrimaryButton(
-                        stringResource(R.string.controlAction_restart),
-                        ControlAction.Restart,
+                        stringResource(R.string.button_new_game),
+                        ControlAction.NewGame,
                         onAction
-                    )
-                    SampleBoardPicker(
-                        boards = PuzzleSampleBoards.all,
-                        onBoardSelected = { board -> onAction(ControlAction.PickBoard(board)) },
                     )
                 }
             }
         }
+    }
+}
+
+@Composable
+fun PuzzleControls(onAction: (ControlAction) -> Unit) {
+    Row(
+        modifier = Modifier.padding(bottom = 8.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        SecondaryButton(stringResource(R.string.button_reset_game)) {
+            onAction(ControlAction.Restart)
+        }
+        SampleBoardPicker(
+            boards = PuzzleSampleBoards.all,
+            onBoardSelected = { name, board -> onAction(ControlAction.PickBoard(board, name)) },
+        )
     }
 }
 
@@ -171,8 +164,11 @@ internal fun SecondaryButton(message: String, onClick: () -> Unit) {
 
 @Composable
 private fun ShowUI(gamePhase: GamePhase, showNotes: Boolean = false) {
-    ControlBoard(
-        gamePhase = gamePhase, showNotes = showNotes, onAction = {})
+    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+        PuzzleControls(onAction = {})
+        ControlBoard(
+            gamePhase = gamePhase, showNotes = showNotes, onAction = {})
+    }
 }
 
 @Preview

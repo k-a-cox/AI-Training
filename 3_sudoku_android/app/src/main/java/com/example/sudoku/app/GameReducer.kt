@@ -13,8 +13,12 @@ fun GameState.reduce(action: ControlAction): GameState = when (action) {
 
     ControlAction.Erase -> copy(board = board.clearValue())
     ControlAction.ToggleNotes -> copy(notesOn = !notesOn)
-    is ControlAction.PickBoard -> newGame().copy(board = action.value)
+    is ControlAction.PickBoard -> newGame().copy(
+        board = action.value,
+        loadedPuzzleNameRes = action.nameRes,
+    )
     ControlAction.Restart -> newGame()
+    ControlAction.NewGame -> newGame()
     ControlAction.LockGivens -> copy(showLockGivensDialog = true)
     ControlAction.SubmitBoard -> copy(showSubmitBoardDialog = true)
 }
