@@ -11,8 +11,7 @@ Note: More conversational with AI tools about the UX polish in the app.
 - [x] (Idea) Add a "Game phase: X" label between the grid and the buttons, with an "Input: Notes" line.
 - [x] (Idea) Make the Notes button visibly selected when Notes mode is on.
 - [ ] (idea) Reposition blank-board reset and sample-board loading into a "New puzzle" menu near the top.
-- [ ] (Idea) Use different keypad states for givens, playing, and notes phases.
-- [ ] (Idea) Add emojis to the control buttons.
+- [x] (Idea) Add emojis to the control buttons.
 - [ ] (Idea) Lighten the gray given cells so the board feels less heavy.
 - [ ] (Idea) Revisit strings of sample boards.
 - [ ] (Stretch) Offer Reset game in the impossible-state popup and warn before replacing a puzzle in progress with a blank or sample board, allowing cancellation.
@@ -22,3 +21,4 @@ Note: More conversational with AI tools about the UX polish in the app.
 ## Rejected/abandoned
 
 - Show a conflict count in the conflict popup (e.g. "2 conflicts found").
+- Use different keypad states for givens, playing, and notes phases.

@@ -24,7 +24,9 @@ fun SampleBoardPicker(
     var label by remember { mutableStateOf(R.string.controlAction_pick_board) }
 
     Box(modifier = modifier) {
-        SecondaryButton(stringResource(label)) { expanded = true }
+        SecondaryButton(stringResource(R.string.controlAction_board_label, stringResource(label))) {
+            expanded = true
+        }
         DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
             boards.forEach { (name, board) ->
                 DropdownMenuItem(

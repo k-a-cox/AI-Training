@@ -1,12 +1,14 @@
 <resources>
     <string name="app_name">Sudoku</string>
 
-    <string name="controlAction_erase">Clear cell</string>
-    <string name="controlAction_lock_givens">Lock in Givens</string>
-    <string name="controlAction_toggle_notes">Edit notes</string>
-    <string name="controlAction_submit_board">Validate solution</string>
-    <string name="controlAction_restart">Reset game</string>
+    <string name="controlAction_erase">⌫ Clear cell</string>
+    <string name="controlAction_lock_givens">🔒 Lock in Givens</string>
+    <string name="controlAction_toggle_notes_off">📝 Edit notes</string>
+    <string name="controlAction_toggle_notes_on">📝 Editing notes</string>
+    <string name="controlAction_submit_board">🔍 Validate solution</string>
+    <string name="controlAction_restart">🗑️ Reset game</string>
     <string name="controlAction_pick_board">Load sample board</string>
+    <string name="controlAction_board_label">🧩 %1$s</string>
 
     <string name="game_phase_label">Game phase: %1$s</string>
     <string name="game_phase_entering_givens">Entering givens</string>
