@@ -10,8 +10,8 @@
 - [ ] (Idea) Add emojis to the control buttons.
 - [ ] (Idea) Lighten the gray given cells so the board feels less heavy.
 - [ ] (Idea) Revisit strings of sample boards.
-- [ ] (Idea) Add a "Game phase: X" label between the grid and the buttons, with an "Input: Notes"
-  line and a visibly selected Notes button.
+- [x] (Idea) Add a "Game phase: X" label between the grid and the buttons, with an "Input: Notes" line.
+- [ ] (Idea) Make the Notes button visibly selected when Notes mode is on.
 - [ ] (Stretch) Make the conflict popup specific (e.g. "2 conflicts found") and retitle it
   "Conflicts found".
 - [ ] (Stretch) Use different UI emphasis for selected, given, and conflict cells when they overlap.

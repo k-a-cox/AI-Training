@@ -7,7 +7,6 @@ import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -23,6 +22,7 @@ import com.example.sudoku.domain.validators.GivensValidator
 import com.example.sudoku.domain.validators.SubmitBoardValidator
 import com.example.sudoku.ui.board.SudokuGrid
 import com.example.sudoku.ui.controls.ControlBoard
+import com.example.sudoku.ui.feedback.GameStatus
 import com.example.sudoku.ui.feedback.LockGivens
 import com.example.sudoku.ui.feedback.SolutionValidation
 import com.example.sudoku.ui.theme.SudokuTheme
@@ -50,7 +50,7 @@ class MainActivity : ComponentActivity() {
                             onCellSelected = { index ->
                                 state = state.copy(board = state.board.selectCell(index))
                             })
-                        Box(modifier = Modifier.height(16.dp))
+                        GameStatus(state.boardPhase, state.notesOn)
                         ControlBoard(
                             gamePhase = state.boardPhase,
                             showNotes = state.notesOn,
