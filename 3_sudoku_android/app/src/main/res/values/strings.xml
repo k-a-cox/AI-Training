@@ -24,6 +24,11 @@
     <string name="sample_no_solution">No solution (debug)</string>
     <string name="sample_solved_board">Solved puzzle (debug)</string>
 
+    <string name="reloadConfirmation_title">Replace this puzzle?</string>
+    <string name="reloadConfirmation_message">Your current puzzle progress will be lost.</string>
+    <string name="reloadConfirmation_confirm">Replace puzzle</string>
+    <string name="reloadConfirmation_dismiss">Cancel</string>
+
     <string name="lockGivens_valid_title">Start this puzzle?</string>
     <string name="lockGivens_valid_message">These numbers will be locked as the puzzle\'s givens. You can then fill in the remaining cells.</string>
     <string name="lockGivens_valid_confirm">Start puzzle</string>

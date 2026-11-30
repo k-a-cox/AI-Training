@@ -19,7 +19,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.example.sudoku.app.GameState
 import com.example.sudoku.app.reduce
-import com.example.sudoku.domain.validators.BoardValidationResult
 import com.example.sudoku.domain.validators.GivensValidator
 import com.example.sudoku.domain.validators.SubmitBoardValidator
 import com.example.sudoku.ui.board.SudokuGrid
@@ -27,6 +26,7 @@ import com.example.sudoku.ui.controls.ControlBoard
 import com.example.sudoku.ui.controls.PuzzleControls
 import com.example.sudoku.ui.feedback.GameStatus
 import com.example.sudoku.ui.feedback.LockGivens
+import com.example.sudoku.ui.feedback.ReloadConfirmation
 import com.example.sudoku.ui.feedback.SolutionValidation
 import com.example.sudoku.ui.theme.SudokuTheme
 
@@ -72,14 +72,11 @@ class MainActivity : ComponentActivity() {
                             onConfirm = {
                                 state = state.lockInGivens()
                             },
+                            onReset = {
+                                state = state.newGame()
+                            },
                             onDismiss = {
-                                val conflicts =
-                                    (validationAnswer as? BoardValidationResult.ConflictingCells)?.cellIndexes
-                                        ?: emptySet<Int>()
-                                state = state.copy(
-                                    showLockGivensDialog = false,
-                                    cellsToHighlight = conflicts
-                                )
+                                state = state.clearPopupFlags().addHighlights(validationAnswer)
                             })
                     }
 
@@ -90,14 +87,20 @@ class MainActivity : ComponentActivity() {
                         }, onValidDismiss = {
                             state = state.lockBoard()
                         }, onInvalidDismiss = {
-                            val conflicts =
-                                (validationAnswer as? BoardValidationResult.ConflictingCells)?.cellIndexes
-                                    ?: emptySet()
-                            state = state.copy(
-                                showSubmitBoardDialog = false,
-                                cellsToHighlight = conflicts
-                            )
+                            state = state.clearPopupFlags().addHighlights(validationAnswer)
+                        }, onReset = {
+                            state = state.newGame()
                         })
+                    }
+
+                    if (state.pendingReloadBoard != null) {
+                        ReloadConfirmation(
+                            onConfirm = {
+                                state = state.confirmReload()
+                            },
+                            onDismiss = {
+                                state = state.clearPopupFlags()
+                            })
                     }
                 }
             }

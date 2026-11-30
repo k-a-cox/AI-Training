@@ -61,6 +61,15 @@ class GameFlowTest {
         composeRule.onNodeWithText(text(R.string.lockGivens_valid_confirm)).performClick()
     }
 
+    private fun confirmReload() {
+        composeRule.onNodeWithText(text(R.string.reloadConfirmation_confirm)).performClick()
+    }
+
+    private fun selectSample(resourceId: Int) {
+        composeRule.onNodeWithText(text(R.string.button_load_sample_board)).performClick()
+        composeRule.onNodeWithText(text(resourceId)).performClick()
+    }
+
     private fun addAndRemoveCandidateNotes(): SemanticsNodeInteraction {
         enterGiven5AtIndex0AndStartPlaying()
 
@@ -272,6 +281,7 @@ class GameFlowTest {
         composeRule.onNodeWithText(text(R.string.button_notes_inactive)).performClick()
         pressDigit(4)
         composeRule.onNodeWithText(text(R.string.button_reset_game)).performClick()
+        confirmReload()
 
         composeRule.onNodeWithText(text(R.string.button_lock_givens)).assertExists()
         composeRule.onNodeWithText(text(R.string.button_notes_inactive))
@@ -285,6 +295,80 @@ class GameFlowTest {
         cell(0).performClick()
         pressDigit(3)
         cell(0).assert(hasText("3"))
+    }
+
+    @Test
+    fun resetOnBlankBoardDoesNotRequireConfirmation() {
+        cell(0).performClick()
+        composeRule.onNodeWithText(text(R.string.button_reset_game)).performClick()
+
+        composeRule.onNodeWithText(text(R.string.reloadConfirmation_title)).assertDoesNotExist()
+        composeRule.onNodeWithText(text(R.string.button_lock_givens)).assertExists()
+        pressDigit(5)
+        cell(0).assert(!hasText("5"))
+    }
+
+    @Test
+    fun cancellingResetPreservesGameAndNotes() {
+        enterGiven5AtIndex0AndStartPlaying()
+        cell(1).performClick()
+        composeRule.onNodeWithText(text(R.string.button_notes_inactive)).performClick()
+        pressDigit(4)
+
+        composeRule.onNodeWithText(text(R.string.button_reset_game)).performClick()
+        composeRule.onNodeWithText(text(R.string.reloadConfirmation_dismiss)).performClick()
+
+        cell(0).assert(hasText("5"))
+        cell(1).assert(hasText("4"))
+        composeRule.onNodeWithText(text(R.string.button_notes_active)).assertExists()
+        composeRule.onNodeWithText(text(R.string.button_validate_solution)).assertExists()
+    }
+
+    @Test
+    fun cancellingSampleReplacementPreservesGameAndNotes() {
+        enterGiven5AtIndex0AndStartPlaying()
+        cell(1).performClick()
+        composeRule.onNodeWithText(text(R.string.button_notes_inactive)).performClick()
+        pressDigit(4)
+
+        selectSample(R.string.sample_unique_easy)
+        composeRule.onNodeWithText(text(R.string.reloadConfirmation_dismiss)).performClick()
+
+        cell(0).assert(hasText("5"))
+        cell(1).assert(hasText("4"))
+        composeRule.onNodeWithText(text(R.string.button_notes_active)).assertExists()
+        composeRule.onNodeWithText(text(R.string.button_validate_solution)).assertExists()
+    }
+
+    @Test
+    fun confirmingSampleReplacementLoadsSelectedBoardAndResetsPlay() {
+        enterGiven5AtIndex0AndStartPlaying()
+        cell(1).performClick()
+        composeRule.onNodeWithText(text(R.string.button_notes_inactive)).performClick()
+        pressDigit(4)
+
+        selectSample(R.string.sample_unique_easy)
+        composeRule.onNodeWithText(text(R.string.reloadConfirmation_message)).assertExists()
+        confirmReload()
+
+        cell(0).assert(hasText("1"))
+        cell(1).assert(hasText("2"))
+        composeRule.onNodeWithText(text(R.string.button_lock_givens)).assertExists()
+        composeRule.onNodeWithText(text(R.string.button_notes_active)).assertDoesNotExist()
+        composeRule.onNodeWithText(
+            composeRule.activity.getString(
+                R.string.starter_puzzle_label,
+                text(R.string.sample_unique_easy),
+            )
+        ).assertExists()
+    }
+
+    @Test
+    fun sampleOnBlankBoardLoadsWithoutConfirmation() {
+        selectSample(R.string.sample_unique_easy)
+
+        composeRule.onNodeWithText(text(R.string.reloadConfirmation_title)).assertDoesNotExist()
+        cell(0).assert(hasText("1"))
     }
 
     @Test

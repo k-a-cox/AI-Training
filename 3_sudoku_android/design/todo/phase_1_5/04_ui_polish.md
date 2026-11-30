@@ -15,8 +15,7 @@ Note: More conversational with AI tools about the UX polish in the app.
 - [x] (Idea) Add emojis to the control buttons.
 - [x] (Idea) Lighten the gray given cells so the board feels less heavy.
 - [x] (Idea) Revisit strings of sample boards.
-- [ ] (Stretch) Offer Reset game in the impossible-state popup and warn before replacing a puzzle in progress with a blank or sample board, allowing cancellation.
-- [ ] (stretch) Revisit app theme.
+- [x] (Stretch) Offer Reset game in the impossible-state popup and warn before replacing a puzzle in progress with a blank or sample board, allowing cancellation.
 - [x] (Stretch) Clear conflict highlights when a cell is updated, avoiding stale highlights on other cells.
 
 ## Deferred

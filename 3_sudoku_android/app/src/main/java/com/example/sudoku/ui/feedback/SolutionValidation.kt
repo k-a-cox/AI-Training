@@ -16,6 +16,7 @@ fun SolutionValidation(
     onConfirm: () -> Unit,
     onValidDismiss: () -> Unit,
     onInvalidDismiss: () -> Unit,
+    onReset: () -> Unit,
 ) {
     when (validationAnswer) {
         BoardValidationResult.Valid -> AlertDialog(
@@ -50,7 +51,9 @@ fun SolutionValidation(
             onDismissRequest = onInvalidDismiss,
             title = { Text(stringResource(R.string.solutionValidation_impossible_title)) },
             text = { Text(stringResource(R.string.solutionValidation_impossible_message)) },
-            confirmButton = { },
+            confirmButton = {
+                TextButton(onClick = onReset) { Text(stringResource(R.string.button_reset_game)) }
+            },
             dismissButton = { TextButton(onClick = onInvalidDismiss) { Text(stringResource(R.string.solutionValidation_impossible_dismiss)) } })
     }
 }

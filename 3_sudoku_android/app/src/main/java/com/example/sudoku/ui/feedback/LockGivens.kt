@@ -15,6 +15,7 @@ fun LockGivens(
     validationAnswer: BoardValidationResult = BoardValidationResult.Valid,
     onConfirm: () -> Unit,
     onDismiss: () -> Unit,
+    onReset: () -> Unit,
 ) {
     when (validationAnswer) {
         BoardValidationResult.Valid -> AlertDialog(
@@ -44,7 +45,9 @@ fun LockGivens(
             onDismissRequest = onDismiss,
             title = { Text(stringResource(R.string.lockGivens_impossible_title)) },
             text = { Text(stringResource(R.string.lockGivens_impossible_message)) },
-            confirmButton = { },
+            confirmButton = {
+                TextButton(onClick = onReset) { Text(stringResource(R.string.button_reset_game)) }
+            },
             dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.lockGivens_impossible_dismiss)) } }
         )
 
