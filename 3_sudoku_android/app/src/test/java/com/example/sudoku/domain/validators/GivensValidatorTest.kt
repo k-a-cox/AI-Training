@@ -40,7 +40,7 @@ class GivensValidatorTest {
         val board = GivensValidator.lockInGivens(boardWithValues(0 to 5, 1 to 5))
 
         assertFalse(GivensValidator.startingOnlyHasValues(board))
-        assertEquals(BoardValidationResult.ImpossibleSate, GivensValidator.validateGivens(board))
+        assertEquals(BoardValidationResult.ImpossibleState, GivensValidator.validateGivens(board))
     }
 
     @Test
@@ -52,7 +52,7 @@ class GivensValidatorTest {
         }
 
         assertFalse(GivensValidator.startingOnlyHasValues(board))
-        assertEquals(BoardValidationResult.ImpossibleSate, GivensValidator.validateGivens(board))
+        assertEquals(BoardValidationResult.ImpossibleState, GivensValidator.validateGivens(board))
     }
 
     @Test
@@ -64,7 +64,7 @@ class GivensValidatorTest {
         }
 
         assertFalse(GivensValidator.startingOnlyHasValues(board))
-        assertEquals(BoardValidationResult.ImpossibleSate, GivensValidator.validateGivens(board))
+        assertEquals(BoardValidationResult.ImpossibleState, GivensValidator.validateGivens(board))
     }
 
     @Test

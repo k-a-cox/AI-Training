@@ -48,7 +48,7 @@ class GameFlowTest {
 
     private fun confirmGivens() {
         composeRule.onNodeWithText(text(R.string.controlAction_lock_givens)).performClick()
-        composeRule.onNodeWithText(text(R.string.lockGivens_confirm)).performClick()
+        composeRule.onNodeWithText(text(R.string.lockGivens_valid_confirm)).performClick()
     }
 
     private fun addAndRemoveCandidateNotes(): SemanticsNodeInteraction {
@@ -110,9 +110,9 @@ class GameFlowTest {
         givenCell.assert(hasText("5"))
 
         composeRule.onNodeWithText(text(R.string.controlAction_lock_givens)).performClick()
-        composeRule.onNodeWithText(text(R.string.lockGivens_valid_body))
+        composeRule.onNodeWithText(text(R.string.lockGivens_valid_message))
             .assertExists()
-        composeRule.onNodeWithText(text(R.string.lockGivens_confirm)).performClick()
+        composeRule.onNodeWithText(text(R.string.lockGivens_valid_confirm)).performClick()
 
         composeRule.onNodeWithText(text(R.string.controlAction_toggle_notes)).assertExists()
         composeRule.onNodeWithText(text(R.string.controlAction_lock_givens)).assertDoesNotExist()
@@ -127,10 +127,10 @@ class GameFlowTest {
         pressDigit(5)
         composeRule.onNodeWithText(text(R.string.controlAction_submit_board)).performClick()
 
-        composeRule.onNodeWithText(text(R.string.BoardValidationResult_incomplete_message))
+        composeRule.onNodeWithText(text(R.string.solutionValidation_incomplete_message))
             .assertExists()
         composeRule.onNodeWithText(
-            text(R.string.BoardValidationResult_conflicting_message)
+            text(R.string.solutionValidation_conflicts_message)
         ).assertDoesNotExist()
     }
 
@@ -145,9 +145,9 @@ class GameFlowTest {
         composeRule.onNodeWithText(text(R.string.controlAction_submit_board)).performClick()
 
         composeRule.onNodeWithText(
-            text(R.string.BoardValidationResult_conflicting_message)
+            text(R.string.solutionValidation_conflicts_message)
         ).assertExists()
-        composeRule.onNodeWithText(text(R.string.solutionValidation_invalid_dismiss)).performClick()
+        composeRule.onNodeWithText(text(R.string.solutionValidation_conflicts_dismiss)).performClick()
         emptyCell.assert(hasText("3"))
     }
 
@@ -209,9 +209,9 @@ class GameFlowTest {
     @Test
     fun emptyGivensAreRejectedAndCanBeEntered() {
         composeRule.onNodeWithText(text(R.string.controlAction_lock_givens)).performClick()
-        composeRule.onNodeWithText(text(R.string.lockGivens_empty)).assertExists()
-        composeRule.onNodeWithText(text(R.string.lockGivens_confirm)).assertDoesNotExist()
-        composeRule.onNodeWithText(text(R.string.lockGivens_dismiss)).performClick()
+        composeRule.onNodeWithText(text(R.string.lockGivens_incomplete_message)).assertExists()
+        composeRule.onNodeWithText(text(R.string.lockGivens_valid_confirm)).assertDoesNotExist()
+        composeRule.onNodeWithText(text(R.string.lockGivens_incomplete_dismiss)).performClick()
 
         composeRule.onAllNodes(hasClickAction())[0].performClick()
         pressDigit(5)
@@ -229,10 +229,10 @@ class GameFlowTest {
         pressDigit(5)
 
         composeRule.onNodeWithText(text(R.string.controlAction_lock_givens)).performClick()
-        composeRule.onNodeWithText(text(R.string.BoardValidationResult_conflicting_message))
+        composeRule.onNodeWithText(text(R.string.lockGivens_conflicts_message))
             .assertExists()
-        composeRule.onNodeWithText(text(R.string.lockGivens_confirm)).assertDoesNotExist()
-        composeRule.onNodeWithText(text(R.string.lockGivens_dismiss)).performClick()
+        composeRule.onNodeWithText(text(R.string.lockGivens_valid_confirm)).assertDoesNotExist()
+        composeRule.onNodeWithText(text(R.string.lockGivens_conflicts_dismiss)).performClick()
 
         pressDigit(4)
         secondCell.assert(hasText("4"))
@@ -246,8 +246,8 @@ class GameFlowTest {
         firstCell.performClick()
         pressDigit(5)
         composeRule.onNodeWithText(text(R.string.controlAction_lock_givens)).performClick()
-        composeRule.onNodeWithText(text(R.string.lockGivens_valid_body)).assertExists()
-        composeRule.onNodeWithText(text(R.string.lockGivens_dismiss)).performClick()
+        composeRule.onNodeWithText(text(R.string.lockGivens_valid_message)).assertExists()
+        composeRule.onNodeWithText(text(R.string.lockGivens_valid_dismiss)).performClick()
 
         pressDigit(4)
         firstCell.assert(hasText("4"))
@@ -281,9 +281,9 @@ class GameFlowTest {
         cell.performClick()
         pressDigit(3)
         composeRule.onNodeWithText(text(R.string.controlAction_submit_board)).performClick()
-        composeRule.onNodeWithText(text(R.string.BoardValidationResult_conflicting_message))
+        composeRule.onNodeWithText(text(R.string.solutionValidation_conflicts_message))
             .assertExists()
-        composeRule.onNodeWithText(text(R.string.solutionValidation_invalid_dismiss)).performClick()
+        composeRule.onNodeWithText(text(R.string.solutionValidation_conflicts_dismiss)).performClick()
 
         pressDigit(5)
         cell.assert(hasText("5"))

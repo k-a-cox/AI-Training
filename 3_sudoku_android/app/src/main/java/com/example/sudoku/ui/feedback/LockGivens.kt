@@ -16,20 +16,44 @@ fun LockGivens(
     onConfirm: () -> Unit,
     onDismiss: () -> Unit,
 ) {
-    val message = when (validationAnswer) {
-        BoardValidationResult.Valid -> stringResource(R.string.lockGivens_valid_body)
-        BoardValidationResult.Incomplete -> stringResource(R.string.lockGivens_empty)
-        BoardValidationResult.ImpossibleSate -> stringResource(R.string.BoardValidationResult_impossible_message)
-        is BoardValidationResult.ConflictingCells -> stringResource(R.string.BoardValidationResult_conflicting_message)
+    when (validationAnswer) {
+        BoardValidationResult.Valid -> AlertDialog(
+            onDismissRequest = onDismiss,
+            title = { Text(stringResource(R.string.lockGivens_valid_title)) },
+            text = { Text(stringResource(R.string.lockGivens_valid_message)) },
+            confirmButton = { TextButton(onClick = onConfirm) { Text(stringResource(R.string.lockGivens_valid_confirm)) } },
+            dismissButton = {
+                TextButton(onClick = onDismiss) {
+                    Text(
+                        stringResource(R.string.lockGivens_valid_dismiss),
+                        color = MaterialTheme.colorScheme.onSurface
+                    )
+                }
+            }
+        )
+
+        BoardValidationResult.Incomplete -> AlertDialog(
+            onDismissRequest = onDismiss,
+            title = { Text(stringResource(R.string.lockGivens_incomplete_title)) },
+            text = { Text(stringResource(R.string.lockGivens_incomplete_message)) },
+            confirmButton = { },
+            dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.lockGivens_incomplete_dismiss)) } }
+        )
+
+        BoardValidationResult.ImpossibleState -> AlertDialog(
+            onDismissRequest = onDismiss,
+            title = { Text(stringResource(R.string.lockGivens_impossible_title)) },
+            text = { Text(stringResource(R.string.lockGivens_impossible_message)) },
+            confirmButton = { },
+            dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.lockGivens_impossible_dismiss)) } }
+        )
+
+        is BoardValidationResult.ConflictingCells -> AlertDialog(
+            onDismissRequest = onDismiss,
+            title = { Text(stringResource(R.string.lockGivens_conflicts_title)) },
+            text = { Text(stringResource(R.string.lockGivens_conflicts_message)) },
+            confirmButton = { },
+            dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.lockGivens_conflicts_dismiss)) } }
+        )
     }
-
-    val isValid = validationAnswer == BoardValidationResult.Valid
-
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = { Text(stringResource(R.string.lockGivens_title)) },
-        text = { Text(message) },
-        confirmButton = { if (isValid) TextButton(onClick = onConfirm) { Text(stringResource(R.string.lockGivens_confirm)) } },
-        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.lockGivens_dismiss), color = MaterialTheme.colorScheme.onSurface) } }
-    )
 }

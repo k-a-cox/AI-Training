@@ -5,7 +5,7 @@ import com.example.sudoku.domain.state.SudokuBoardState
 object GivensValidator {
 
     fun validateGivens(boardState: SudokuBoardState): BoardValidationResult {
-        if (!startingOnlyHasValues(boardState)) return BoardValidationResult.ImpossibleSate
+        if (!startingOnlyHasValues(boardState)) return BoardValidationResult.ImpossibleState
         return validateGrid(boardState)
     }
 
