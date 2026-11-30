@@ -1,6 +1,7 @@
 package com.example.sudoku.ui.feedback
 
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -29,6 +30,6 @@ fun LockGivens(
         title = { Text(stringResource(R.string.lockGivens_title)) },
         text = { Text(message) },
         confirmButton = { if (isValid) TextButton(onClick = onConfirm) { Text(stringResource(R.string.lockGivens_confirm)) } },
-        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.lockGivens_dismiss)) } }
+        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.lockGivens_dismiss), color = MaterialTheme.colorScheme.onSurface) } }
     )
 }

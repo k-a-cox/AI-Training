@@ -1,8 +1,9 @@
 # Step 4: Polish the UI
 
 - [x] (bug found) Reset Notes input mode when loading a default board.
-- [ ] Use a restrained accent for Notes mode instead of magenta with black boxes.
+- [x] Use a restrained accent for Notes mode instead of magenta with black boxes.
 - [ ] Improve popup strings.
+- [ ] Revisit app theme.
 - [x] Emphasize the main game-progressing button (e.g. "Lock in Givens").
 - [ ] (idea) Reposition blank-board reset and sample-board loading into a "New puzzle" menu near the top.
 - [ ] Warn before replacing a puzzle in progress with a blank or sample board.

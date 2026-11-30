@@ -39,7 +39,7 @@ fun ControlBoard(
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
         when (gamePhase) {
             GamePhase.EnteringGivens -> {
-                DigitPad(showNotes, onAction)
+                DigitPad(onAction)
                 ButtonRow {
                     SecondaryButton(stringResource(R.string.controlAction_erase)) {
                         onAction(ControlAction.Erase)
@@ -64,7 +64,7 @@ fun ControlBoard(
             }
 
             GamePhase.Playing -> {
-                DigitPad(showNotes, onAction)
+                DigitPad(onAction)
                 ButtonRow {
                     SecondaryButton(stringResource(R.string.controlAction_erase)) {
                         onAction(ControlAction.Erase)
@@ -74,13 +74,14 @@ fun ControlBoard(
                         onCheckedChange = { onAction(ControlAction.ToggleNotes) },
                         shape = ButtonDefaults.shape,
                         color = if (showNotes) MaterialTheme.colorScheme.secondaryContainer
-                            else MaterialTheme.colorScheme.surface,
+                        else MaterialTheme.colorScheme.surface,
                         contentColor = if (showNotes) MaterialTheme.colorScheme.onSecondaryContainer
-                            else MaterialTheme.colorScheme.primary,
+                        else MaterialTheme.colorScheme.onSurface,
                         border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary),
                     ) {
                         Row(
-                            modifier = Modifier.defaultMinSize(minHeight = 40.dp)
+                            modifier = Modifier
+                                .defaultMinSize(minHeight = 40.dp)
                                 .padding(ButtonDefaults.ContentPadding),
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
@@ -135,9 +136,8 @@ fun ControlBoard(
 }
 
 @Composable
-private fun DigitPad(showNotes: Boolean, onAction: (ControlAction) -> Unit) {
+private fun DigitPad(onAction: (ControlAction) -> Unit) {
     NumberPad(
-        showNotes = showNotes,
         onDigitClick = { digit -> onAction(ControlAction.Digit(digit)) },
         modifier = Modifier.fillMaxWidth(0.5f),
     )
@@ -172,6 +172,7 @@ internal fun SecondaryButton(message: String, onClick: () -> Unit) {
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary),
         colors = ButtonDefaults.outlinedButtonColors(
             containerColor = MaterialTheme.colorScheme.surface,
+            contentColor = MaterialTheme.colorScheme.onSurface,
         ),
     ) {
         Text(message)
@@ -179,7 +180,7 @@ internal fun SecondaryButton(message: String, onClick: () -> Unit) {
 }
 
 @Composable
-private fun ShowUI(gamePhase: GamePhase,showNotes: Boolean = false) {
+private fun ShowUI(gamePhase: GamePhase, showNotes: Boolean = false) {
     ControlBoard(
         gamePhase = gamePhase, showNotes = showNotes, onAction = {})
 }
