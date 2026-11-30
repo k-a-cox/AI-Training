@@ -8,30 +8,31 @@ data class GameState(
     val board: SudokuBoardState = SudokuBoardState(),
     val boardPhase: GamePhase = GamePhase.EnteringGivens,
     val notesOn: Boolean = false,
-    val cellsToHighlight: Set<Int> = mutableSetOf(),
+    val cellsToHighlight: Set<Int> = emptySet(),
     val showLockGivensDialog: Boolean = false,
     val showSubmitBoardDialog: Boolean = false,
     val loadedPuzzleNameRes: Int? = null,
 ) {
 
-    fun lockInGivens(): GameState = copy(
+    fun clearHighlights(): GameState = copy(
+        cellsToHighlight = emptySet(),
+    )
+
+    fun lockInGivens(): GameState = clearHighlights().copy(
         board = GivensValidator.lockInGivens(board),
         boardPhase = GamePhase.Playing,
-        cellsToHighlight = emptySet(),
         showLockGivensDialog = false,
     )
 
-    fun lockBoard(): GameState = copy(
+    fun lockBoard(): GameState = clearHighlights().copy(
         boardPhase = GamePhase.Solved,
-        cellsToHighlight = emptySet(),
         showSubmitBoardDialog = false,
     )
 
-    fun newGame(): GameState = copy(
+    fun newGame(): GameState = clearHighlights().copy(
         board = SudokuBoardState(),
         boardPhase = GamePhase.EnteringGivens,
         notesOn = false,
-        cellsToHighlight = emptySet(),
         showLockGivensDialog = false,
         showSubmitBoardDialog = false,
         loadedPuzzleNameRes = null,

@@ -13,11 +13,15 @@ Note: More conversational with AI tools about the UX polish in the app.
 - [x] (Idea) Make the Notes button visibly selected when Notes mode is on.
 - [x] (idea) Reposition blank-board reset and sample-board loading into a "New puzzle" menu near the top.
 - [x] (Idea) Add emojis to the control buttons.
-- [ ] (Idea) Lighten the gray given cells so the board feels less heavy.
+- [x] (Idea) Lighten the gray given cells so the board feels less heavy.
 - [x] (Idea) Revisit strings of sample boards.
 - [ ] (Stretch) Offer Reset game in the impossible-state popup and warn before replacing a puzzle in progress with a blank or sample board, allowing cancellation.
 - [ ] (stretch) Revisit app theme.
-- [ ] (Stretch) Use different UI emphasis for selected, given, and conflict cells when they overlap.
+- [x] (Stretch) Clear conflict highlights when a cell is updated, avoiding stale highlights on other cells.
+
+## Deferred
+
+- Distinct selection, given, and conflict indicators, including overlapping states: [Phase 4, Step 1](../phase_4/01_future_enhancement_ideas.md).
 
 ## Rejected/abandoned
 

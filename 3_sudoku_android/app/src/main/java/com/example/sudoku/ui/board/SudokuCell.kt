@@ -93,7 +93,7 @@ fun getBackgroundColor(state: SudokuCellState, isSelected: Boolean, hasConflict:
     var color = Color.White
 
     if (hasConflict) color = lerp(color, Color.Red, 0.5f)
-    if (state.isGiven) color = lerp(color, Color.DarkGray, 0.5f)
+    if (state.isGiven) color = lerp(color, Color.Gray, 0.5f)
     if (isSelected) color = lerp(color, Color.Blue, 0.5f)
 
     return color
