@@ -31,10 +31,10 @@ Folder: [phase_1_5/](phase_1_5)
 
 | Step | Status | File |
 |---|---|---|
-| 1. Check conflicts on full boards | todo | [01](phase_1_5/01_conflict_checks.md) |
-| 2. Deferred cleanup | todo | [02](phase_1_5/02_deferred_cleanup.md) |
+| 1. Check conflicts on full boards | done | [01](phase_1_5/01_conflict_checks.md) |
+| 2. Android instrumentation tests | done | [02](phase_1_5/02_android_instrumentation_tests.md) |
 | 3. Deferred: uniqueness check | deferred (needs Goal 2 solver) | [03](phase_1_5/03_deferred_uniqueness_check.md) |
-| 4. Polish the UI | todo | [04](phase_1_5/04_ui_polish.md) |
+| 4. Polish the UI | done | [04](phase_1_5/04_ui_polish.md) |
 
 ## Phase 2: Automatic Solver
 
@@ -64,3 +64,13 @@ Start after Phase 2 and the deferred uniqueness check in Phase 1.5, Step 3 are c
 | 3. Recognize the grid and clues | todo | [03](phase_3/03_grid_recognition.md) |
 | 4. Review and confirm scanned clues | todo | [04](phase_3/04_review_and_confirmation.md) |
 | 5. Exercise the camera flow | todo | [05](phase_3/05_camera_acceptance.md) |
+
+## Phase 4: Future Enhancement Ideas
+
+Folder: [phase_4/](phase_4)
+
+Unscheduled running list; not part of the ordered steps above.
+
+| Step | Status | File |
+|---|---|---|
+| 1. Future enhancement ideas | idea | [01](phase_4/01_future_enhancement_ideas.md) |

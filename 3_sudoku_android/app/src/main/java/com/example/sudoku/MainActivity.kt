@@ -6,6 +6,7 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -22,8 +23,11 @@ import com.example.sudoku.domain.validators.GivensValidator
 import com.example.sudoku.domain.validators.SubmitBoardValidator
 import com.example.sudoku.ui.board.SudokuGrid
 import com.example.sudoku.ui.controls.ControlBoard
-import com.example.sudoku.ui.feedback.BoardValidationPrompt
+import com.example.sudoku.ui.controls.PuzzleControls
+import com.example.sudoku.ui.feedback.GameStatus
 import com.example.sudoku.ui.feedback.LockGivens
+import com.example.sudoku.ui.feedback.ReloadConfirmation
+import com.example.sudoku.ui.feedback.SolutionValidation
 import com.example.sudoku.ui.theme.SudokuTheme
 
 class MainActivity : ComponentActivity() {
@@ -43,10 +47,16 @@ class MainActivity : ComponentActivity() {
                         .padding(32.dp)
                 ) {
                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                        SudokuGrid(state.board, onCellSelected = { index ->
-                            state = state.copy(board = state.board.selectCell(index))
-                        })
-                        Box(modifier = Modifier.height(16.dp))
+                        PuzzleControls(
+                            onAction = { action -> state = state.reduce(action) })
+                        GameStatus(state.boardPhase, state.loadedPuzzleNameRes)
+                        SudokuGrid(
+                            state.board,
+                            cellsToHighlight = state.cellsToHighlight,
+                            onCellSelected = { index ->
+                                state = state.copy(board = state.board.selectCell(index))
+                            })
+                        Spacer(modifier = Modifier.height(8.dp))
                         ControlBoard(
                             gamePhase = state.boardPhase,
                             showNotes = state.notesOn,
@@ -54,28 +64,43 @@ class MainActivity : ComponentActivity() {
                     }
 
                     if (state.showLockGivensDialog) {
+                        val validationAnswer = GivensValidator.validateGivens(
+                            state.board
+                        )
                         LockGivens(
-                            isValid = GivensValidator.validateGivens(state.board),
-                            validationAnswer = GivensValidator.validateGrid(
-                                state.board
-                            ),
+                            validationAnswer = validationAnswer,
                             onConfirm = {
                                 state = state.lockInGivens()
                             },
+                            onReset = {
+                                state = state.newGame()
+                            },
                             onDismiss = {
-                                state = state.copy(showLockGivensDialog = false)
+                                state = state.clearPopupFlags().addHighlights(validationAnswer)
                             })
                     }
 
                     if (state.showSubmitBoardDialog) {
-                        val validationAnswer = SubmitBoardValidator().validateSolution(state.board)
-                        BoardValidationPrompt(validationAnswer, onConfirm = {
+                        val validationAnswer = SubmitBoardValidator.validateSolution(state.board)
+                        SolutionValidation(validationAnswer, onConfirm = {
                             state = state.newGame()
                         }, onValidDismiss = {
                             state = state.lockBoard()
                         }, onInvalidDismiss = {
-                            state = state.copy(showSubmitBoardDialog = false)
+                            state = state.clearPopupFlags().addHighlights(validationAnswer)
+                        }, onReset = {
+                            state = state.newGame()
                         })
+                    }
+
+                    if (state.pendingReloadBoard != null) {
+                        ReloadConfirmation(
+                            onConfirm = {
+                                state = state.confirmReload()
+                            },
+                            onDismiss = {
+                                state = state.clearPopupFlags()
+                            })
                     }
                 }
             }

@@ -1,10 +1,13 @@
 package com.example.sudoku.app
 
 import com.example.sudoku.domain.GamePhase
+import com.example.sudoku.domain.InputMode
 import com.example.sudoku.domain.samples.PuzzleSampleBoards
 import com.example.sudoku.domain.state.SudokuBoardState
+import com.example.sudoku.domain.validators.BoardValidationResult
 import com.example.sudoku.ui.controls.ControlAction
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertThrows
 import org.junit.Test
 
 class GameReducerTest {
@@ -96,46 +99,187 @@ class GameReducerTest {
     }
 
     @Test
-    fun pickBoard_replacesBoard() {
+    fun pickBoard_queuesReplacementWithoutChangingGame() {
         val selectedIndex = 5
-        val state = GameState(board = SudokuBoardState(selectedCell = selectedIndex).setValue(7))
-        val updated = state.reduce(ControlAction.PickBoard(PuzzleSampleBoards.uniqueEasyBoard))
+        val state = GameState(
+            board = SudokuBoardState(selectedCell = selectedIndex).setValue(7),
+            boardPhase = GamePhase.Playing,
+            notesOn = true,
+        )
+        val nameRes = 123
+        val updated = state.reduce(ControlAction.PickBoard(PuzzleSampleBoards.uniqueEasyBoard, nameRes))
 
-        assertEquals(PuzzleSampleBoards.uniqueEasyBoard, updated.board)
+        assertEquals(
+            state.copy(
+                pendingReloadBoard = PuzzleSampleBoards.uniqueEasyBoard,
+                pendingReloadNameRes = nameRes,
+            ),
+            updated,
+        )
     }
 
     @Test
-    fun pickBoard_returnsToEnteringGivensPhase() {
-        val state = GameState(boardPhase = GamePhase.Playing)
+    fun pickBoard_onEmptyBoard_loadsImmediately() {
+        val state = GameState(board = SudokuBoardState(selectedCell = 5))
+        val updated = state.reduce(ControlAction.PickBoard(PuzzleSampleBoards.uniqueEasyBoard, 123))
 
-        val updated = state.reduce(ControlAction.PickBoard(PuzzleSampleBoards.uniqueEasyBoard))
-
-        assertEquals(GamePhase.EnteringGivens, updated.boardPhase)
+        assertEquals(
+            GameState(board = PuzzleSampleBoards.uniqueEasyBoard, loadedPuzzleNameRes = 123),
+            updated,
+        )
     }
 
     @Test
-    fun restart_returnsEmptyBoardInEnteringGivensPhase() {
-        val state = GameState().reduce(ControlAction.PickBoard(PuzzleSampleBoards.uniqueEasyBoard))
+    fun restart_queuesEmptyBoardWithoutChangingGame() {
+        val state = GameState(
+            board = PuzzleSampleBoards.uniqueEasyBoard,
+            boardPhase = GamePhase.Playing,
+            notesOn = true,
+        )
         val updated = state.reduce(ControlAction.Restart)
 
-        assertEquals(SudokuBoardState(), updated.board)
+        assertEquals(state.copy(pendingReloadBoard = SudokuBoardState()), updated)
     }
 
     @Test
-    fun restart_turnsNotesOff() {
-        val state = GameState(notesOn = true)
+    fun restart_onEmptyBoard_resetsImmediately() {
+        val state = GameState(board = SudokuBoardState(selectedCell = 5))
         val updated = state.reduce(ControlAction.Restart)
 
-        assertEquals(false, updated.notesOn)
+        assertEquals(GameState(), updated)
     }
 
     @Test
-    fun restart_returnsToEnteringGivensPhase() {
-        val state = GameState(boardPhase = GamePhase.Solved)
+    fun reload_onBoardWithOnlyNotes_queuesReplacement() {
+        val board = SudokuBoardState(selectedCell = 5).setValue(7, InputMode.Notes)
+        val state = GameState(board = board)
 
-        val updated = state.reduce(ControlAction.Restart)
+        assertEquals(
+            state.copy(pendingReloadBoard = SudokuBoardState()),
+            state.reduce(ControlAction.Restart),
+        )
+        assertEquals(
+            state.copy(
+                pendingReloadBoard = PuzzleSampleBoards.uniqueEasyBoard,
+                pendingReloadNameRes = 123,
+            ),
+            state.reduce(ControlAction.PickBoard(PuzzleSampleBoards.uniqueEasyBoard, 123)),
+        )
+    }
 
-        assertEquals(GamePhase.EnteringGivens, updated.boardPhase)
+    @Test
+    fun confirmPickBoard_loadsSampleAndResetsGameState() {
+        val state = GameState(
+            board = SudokuBoardState(selectedCell = 5).setValue(7),
+            boardPhase = GamePhase.Playing,
+            notesOn = true,
+            cellsToHighlight = setOf(5),
+            showLockGivensDialog = true,
+            showSubmitBoardDialog = true,
+            loadedPuzzleNameRes = 456,
+        )
+        val pending = state.reduce(ControlAction.PickBoard(PuzzleSampleBoards.uniqueEasyBoard, 123))
+
+        val updated = pending.confirmReload()
+
+        assertEquals(
+            GameState(board = PuzzleSampleBoards.uniqueEasyBoard, loadedPuzzleNameRes = 123),
+            updated,
+        )
+    }
+
+    @Test
+    fun confirmRestart_returnsEmptyGame() {
+        val state = GameState(
+            board = PuzzleSampleBoards.uniqueEasyBoard,
+            boardPhase = GamePhase.Solved,
+            notesOn = true,
+            cellsToHighlight = setOf(5),
+            loadedPuzzleNameRes = 123,
+        )
+
+        val updated = state.reduce(ControlAction.Restart).confirmReload()
+
+        assertEquals(GameState(), updated)
+    }
+
+    @Test
+    fun cancelReload_clearsPendingReplacementWithoutChangingGame() {
+        val state = GameState(
+            board = SudokuBoardState(selectedCell = 5).setValue(7),
+            boardPhase = GamePhase.Playing,
+            notesOn = true,
+            cellsToHighlight = setOf(5),
+            loadedPuzzleNameRes = 456,
+        )
+        val pending = state.reduce(ControlAction.PickBoard(PuzzleSampleBoards.uniqueEasyBoard, 123))
+
+        val updated = pending.clearPopupFlags()
+
+        assertEquals(state, updated)
+    }
+
+    @Test
+    fun clearPopupFlags_clearsDialogsAndPendingReplacement() {
+        val state = GameState(
+            showLockGivensDialog = true,
+            showSubmitBoardDialog = true,
+            pendingReloadBoard = PuzzleSampleBoards.uniqueEasyBoard,
+            pendingReloadNameRes = 123,
+            cellsToHighlight = setOf(5),
+        )
+
+        val updated = state.clearPopupFlags()
+
+        assertEquals(GameState(cellsToHighlight = setOf(5)), updated)
+    }
+
+    @Test
+    fun confirmReload_withoutPendingBoard_throws() {
+        assertThrows(IllegalArgumentException::class.java) {
+            GameState().confirmReload()
+        }
+    }
+
+    @Test
+    fun addHighlights_usesConflictIndexes() {
+        val state = GameState(cellsToHighlight = setOf(9))
+
+        val updated = state.addHighlights(BoardValidationResult.ConflictingCells(setOf(1, 2)))
+
+        assertEquals(setOf(1, 2), updated.cellsToHighlight)
+    }
+
+    @Test
+    fun addHighlights_withoutConflicts_clearsHighlights() {
+        val state = GameState(cellsToHighlight = setOf(9))
+        val results = listOf(
+            BoardValidationResult.Valid,
+            BoardValidationResult.Incomplete,
+            BoardValidationResult.ImpossibleState,
+            null,
+        )
+
+        results.forEach { result ->
+            assertEquals(emptySet<Int>(), state.addHighlights(result).cellsToHighlight)
+        }
+    }
+
+    @Test
+    fun newGame_clearsBoardAndPopupStateImmediately() {
+        val state = GameState(
+            board = PuzzleSampleBoards.uniqueEasyBoard,
+            boardPhase = GamePhase.Playing,
+            notesOn = true,
+            cellsToHighlight = setOf(5),
+            showLockGivensDialog = true,
+            showSubmitBoardDialog = true,
+            pendingReloadBoard = PuzzleSampleBoards.solvedBoard,
+            pendingReloadNameRes = 123,
+            loadedPuzzleNameRes = 456,
+        )
+
+        assertEquals(GameState(), state.newGame())
     }
 
     @Test
@@ -156,22 +300,9 @@ class GameReducerTest {
         assertEquals(false, updated.showLockGivensDialog)
     }
 
-//    @Test
-//    fun togglePhase_cyclesThroughGamePhases() {
-//        val state = GameState()
-//        val playing = state.togglePhase()
-//        val solved = playing.togglePhase()
-//        val enteringGivens = solved.togglePhase()
-//
-//        assertEquals(GamePhase.EnteringGivens, state.boardPhase)
-//        assertEquals(GamePhase.Playing, playing.boardPhase)
-//        assertEquals(GamePhase.Solved, solved.boardPhase)
-//        assertEquals(GamePhase.EnteringGivens, enteringGivens.boardPhase)
-//    }
-
     @Test
     fun lockGivens_showsLockGivensDialog() {
-        val state = GameState().reduce(ControlAction.PickBoard(PuzzleSampleBoards.uniqueEasyBoard))
+        val state = GameState(board = PuzzleSampleBoards.uniqueEasyBoard)
         val updated = state.reduce(ControlAction.LockGivens)
 
         assertEquals(true, updated.showLockGivensDialog)
@@ -179,7 +310,7 @@ class GameReducerTest {
 
     @Test
     fun lockGivens_doesNotChangeBoard() {
-        val state = GameState().reduce(ControlAction.PickBoard(PuzzleSampleBoards.uniqueEasyBoard))
+        val state = GameState(board = PuzzleSampleBoards.uniqueEasyBoard)
         val updated = state.reduce(ControlAction.LockGivens)
 
         assertEquals(state.board, updated.board)

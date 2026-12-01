@@ -1,3 +1,59 @@
 <resources>
     <string name="app_name">Sudoku</string>
+
+    <string name="button_clear_cell">⌫ Clear cell</string>
+    <string name="button_lock_givens">🔒 Lock in Givens</string>
+    <string name="button_notes_inactive">📝 Edit notes</string>
+    <string name="button_notes_active">📝 Editing notes</string>
+    <string name="button_validate_solution">🔍 Validate solution</string>
+    <string name="button_reset_game">🗑️ Reset game</string>
+    <string name="button_new_game">New game</string>
+    <string name="button_load_sample_board">🧩 Load sample board</string>
+
+    <string name="game_phase_label">Game phase: %1$s</string>
+    <string name="game_phase_entering_givens">Entering givens</string>
+    <string name="game_phase_playing">Playing</string>
+    <string name="game_phase_solved">Solved</string>
+    <string name="starter_puzzle_label">Starter puzzle: %1$s</string>
+    <string name="starter_puzzle_manual">Manual entry</string>
+
+    <string name="sample_unique_easy">Easy puzzle</string>
+    <string name="sample_unique_medium">Medium puzzle</string>
+    <string name="sample_unique_sparse">Sparse puzzle</string>
+    <string name="sample_multiple_solutions">Multiple solutions (debug)</string>
+    <string name="sample_no_solution">No solution (debug)</string>
+    <string name="sample_solved_board">Solved puzzle (debug)</string>
+
+    <string name="reloadConfirmation_title">Replace this puzzle?</string>
+    <string name="reloadConfirmation_message">Your current puzzle progress will be lost.</string>
+    <string name="reloadConfirmation_confirm">Replace puzzle</string>
+    <string name="reloadConfirmation_dismiss">Cancel</string>
+
+    <string name="lockGivens_valid_title">Start this puzzle?</string>
+    <string name="lockGivens_valid_message">These numbers will be locked as the puzzle\'s givens. You can then fill in the remaining cells.</string>
+    <string name="lockGivens_valid_confirm">Start puzzle</string>
+    <string name="lockGivens_valid_dismiss">Keep editing</string>
+    <string name="lockGivens_incomplete_title">Add givens to start</string>
+    <string name="lockGivens_incomplete_message">Add at least one given before starting the puzzle.</string>
+    <string name="lockGivens_incomplete_dismiss">Keep editing</string>
+    <string name="lockGivens_conflicts_title">Conflicts found</string>
+    <string name="lockGivens_conflicts_message">Review the cells highlighted in red and correct the conflicts.</string>
+    <string name="lockGivens_conflicts_dismiss">Review board</string>
+    <string name="lockGivens_impossible_title">Something went wrong</string>
+    <string name="lockGivens_impossible_message">The game encountered an unexpected problem. Reset the game to start over.</string>
+    <string name="lockGivens_impossible_dismiss">Close</string>
+
+    <string name="solutionValidation_valid_title">Puzzle solved!</string>
+    <string name="solutionValidation_valid_solution">Great job—you completed the puzzle.</string>
+    <string name="solutionValidation_valid_confirm">New game</string>
+    <string name="solutionValidation_valid_dismiss">Review board</string>
+    <string name="solutionValidation_incomplete_title">Puzzle incomplete</string>
+    <string name="solutionValidation_incomplete_message">Fill in every cell before checking your solution.</string>
+    <string name="solutionValidation_incomplete_dismiss">Keep playing</string>
+    <string name="solutionValidation_conflicts_title">Conflicts found</string>
+    <string name="solutionValidation_conflicts_message">Review the cells highlighted in red and correct the conflicts.</string>
+    <string name="solutionValidation_conflicts_dismiss">Review board</string>
+    <string name="solutionValidation_impossible_title">Something went wrong</string>
+    <string name="solutionValidation_impossible_message">The game encountered an unexpected problem. Reset the game to start over.</string>
+    <string name="solutionValidation_impossible_dismiss">Close</string>
 </resources>

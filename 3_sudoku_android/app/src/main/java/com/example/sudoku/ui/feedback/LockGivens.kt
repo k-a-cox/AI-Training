@@ -1,56 +1,62 @@
 package com.example.sudoku.ui.feedback
 
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.res.stringResource
+import com.example.sudoku.R
 import com.example.sudoku.domain.validators.BoardValidationResult
 
 
 @Composable
 fun LockGivens(
-    isValid: Boolean = true,
     validationAnswer: BoardValidationResult = BoardValidationResult.Valid,
     onConfirm: () -> Unit,
     onDismiss: () -> Unit,
+    onReset: () -> Unit,
 ) {
-    val ordinals = listOf(
-        "first", "second", "third", "fourth", "fifth", "sixth", "seventh", "eighth", "ninth"
-    )
-    val boxes = listOf(
-        "top left",
-        "top middle",
-        "top right",
-        "middle left",
-        "center",
-        "middle right",
-        "bottom left",
-        "bottom middle",
-        "bottom right"
-    )
+    when (validationAnswer) {
+        BoardValidationResult.Valid -> AlertDialog(
+            onDismissRequest = onDismiss,
+            title = { Text(stringResource(R.string.lockGivens_valid_title)) },
+            text = { Text(stringResource(R.string.lockGivens_valid_message)) },
+            confirmButton = { TextButton(onClick = onConfirm) { Text(stringResource(R.string.lockGivens_valid_confirm)) } },
+            dismissButton = {
+                TextButton(onClick = onDismiss) {
+                    Text(
+                        stringResource(R.string.lockGivens_valid_dismiss),
+                        color = MaterialTheme.colorScheme.onSurface
+                    )
+                }
+            }
+        )
 
-    val message = if (isValid) {
-        "Are you sure you want to lock in the givens?"
-    } else {
-        when (validationAnswer) {
-            BoardValidationResult.Valid,
-            BoardValidationResult.Incomplete -> "The current board needs givens. Please add some."
+        BoardValidationResult.Incomplete -> AlertDialog(
+            onDismissRequest = onDismiss,
+            title = { Text(stringResource(R.string.lockGivens_incomplete_title)) },
+            text = { Text(stringResource(R.string.lockGivens_incomplete_message)) },
+            confirmButton = { },
+            dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.lockGivens_incomplete_dismiss)) } }
+        )
 
-            is BoardValidationResult.InvalidRow ->
-                "The ${ordinals[validationAnswer.rowIndex]} row is invalid. Please fix this row."
+        BoardValidationResult.ImpossibleState -> AlertDialog(
+            onDismissRequest = onDismiss,
+            title = { Text(stringResource(R.string.lockGivens_impossible_title)) },
+            text = { Text(stringResource(R.string.lockGivens_impossible_message)) },
+            confirmButton = {
+                TextButton(onClick = onReset) { Text(stringResource(R.string.button_reset_game)) }
+            },
+            dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.lockGivens_impossible_dismiss)) } }
+        )
 
-            is BoardValidationResult.InvalidColumn ->
-                "The ${ordinals[validationAnswer.columnIndex]} column is invalid. Please fix this column."
-
-            is BoardValidationResult.InvalidBox ->
-                "The ${boxes[validationAnswer.boxIndex]} box is invalid. Please fix this box."
-        }
+        is BoardValidationResult.ConflictingCells -> AlertDialog(
+            onDismissRequest = onDismiss,
+            title = { Text(stringResource(R.string.lockGivens_conflicts_title)) },
+            text = { Text(stringResource(R.string.lockGivens_conflicts_message)) },
+            confirmButton = { },
+            dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.lockGivens_conflicts_dismiss)) } }
+        )
     }
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = { Text("Confirm givens") },
-        text = { Text(message) },
-        confirmButton = { if (isValid) TextButton(onClick = onConfirm) { Text("Lock in givens") } },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("Continue updating") } }
-    )
 }

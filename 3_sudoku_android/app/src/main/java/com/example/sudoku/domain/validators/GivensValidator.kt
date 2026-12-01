@@ -4,24 +4,23 @@ import com.example.sudoku.domain.state.SudokuBoardState
 
 object GivensValidator {
 
-    fun validateGivens(boardState: SudokuBoardState): Boolean {
-        if (!isStartingEmpty(boardState)) return false
-        if (validateGrid(boardState) != BoardValidationResult.Valid) return false
-
-        return true
+    fun validateGivens(boardState: SudokuBoardState): BoardValidationResult {
+        if (!startingOnlyHasValues(boardState)) return BoardValidationResult.ImpossibleState
+        return validateGrid(boardState)
     }
 
-    fun isStartingEmpty(boardState: SudokuBoardState): Boolean {
-        for ((_, _, isGiven) in boardState.cells) {
-            if (isGiven)
-                return false
-        }
+    fun startingOnlyHasValues(boardState: SudokuBoardState): Boolean {
+        if (boardState.cells.any { it.isGiven }) return false;
+        if (boardState.cells.any { it.notes.isNotEmpty() }) return false;
         return true
     }
 
     fun validateGrid(boardState: SudokuBoardState): BoardValidationResult {
         if (boardState.cells.all { it.value == null }) return BoardValidationResult.Incomplete
-        return ValidateGrid.hasAnyConflicts(boardState)
+        if (!ValidateGrid.hasNoConflicts(boardState)) return BoardValidationResult.ConflictingCells(
+            ValidateGrid.findConflicts(boardState)
+        )
+        return BoardValidationResult.Valid
     }
 
     fun lockInGivens(boardState: SudokuBoardState): SudokuBoardState {
