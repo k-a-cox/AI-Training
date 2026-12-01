@@ -32,9 +32,9 @@ Folder: [phase_1_5/](phase_1_5)
 | Step | Status | File |
 |---|---|---|
 | 1. Check conflicts on full boards | done | [01](phase_1_5/01_conflict_checks.md) |
-| 2. Android instrumentation tests | done | [02](phase_1_5/02_deferred_cleanup.md) |
+| 2. Android instrumentation tests | done | [02](phase_1_5/02_android_instrumentation_tests.md) |
 | 3. Deferred: uniqueness check | deferred (needs Goal 2 solver) | [03](phase_1_5/03_deferred_uniqueness_check.md) |
-| 4. Polish the UI | todo | [04](phase_1_5/04_ui_polish.md) |
+| 4. Polish the UI | done | [04](phase_1_5/04_ui_polish.md) |
 
 ## Phase 2: Automatic Solver
 
